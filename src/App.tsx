@@ -558,7 +558,7 @@ export default function App() {
               </p>
               <a
                 className="text-button"
-                href="https://github.com/relaywright/ripple/blob/main/docs/GUIDE.md#change-any-setting-with-a-scenario-file"
+                href="https://github.com/samalbanese/ripple/blob/main/docs/GUIDE.md#change-any-setting-with-a-scenario-file"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -617,7 +617,7 @@ export default function App() {
           <div className="topbar-right">
             <span className="demo-tag">OPEN-SOURCE EXPERIMENT</span>
             <a
-              href="https://github.com/relaywright/ripple"
+              href="https://github.com/samalbanese/ripple"
               target="_blank"
               rel="noreferrer"
               aria-label="View source on GitHub"
@@ -1158,8 +1158,8 @@ export default function App() {
               <span className="footer-mark">◎</span>
               <span>
                 Built by{' '}
-                <a href="https://github.com/relaywright" target="_blank" rel="noreferrer">
-                  relaywright
+                <a href="https://github.com/samalbanese" target="_blank" rel="noreferrer">
+                  Sam Albanese
                 </a>{' '}
                 with AI.
                 <br />
@@ -1175,7 +1175,7 @@ export default function App() {
                 <Upload size={14} />
                 Import experiment
               </button>
-              <a href="https://github.com/relaywright/ripple" target="_blank" rel="noreferrer">
+              <a href="https://github.com/samalbanese/ripple" target="_blank" rel="noreferrer">
                 Source code
                 <ExternalLink size={13} />
               </a>
@@ -1284,7 +1284,7 @@ export default function App() {
             </div>
             <a
               className="primary-button"
-              href="https://github.com/relaywright/ripple/blob/main/docs/MODEL.md"
+              href="https://github.com/samalbanese/ripple/blob/main/docs/MODEL.md"
               target="_blank"
               rel="noreferrer"
             >

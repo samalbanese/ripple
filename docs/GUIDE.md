@@ -2,7 +2,7 @@
 
 This guide walks through every part of RIPPLE: what each screen shows, what each number means, and how to change the settings. You don't need any supply-chain or statistics background.
 
-[Open RIPPLE](https://relaywright.github.io/ripple/) in a second window and follow along.
+[Open RIPPLE](https://samalbanese.github.io/ripple/) in a second window and follow along.
 
 ## Contents
 

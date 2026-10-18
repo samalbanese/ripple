@@ -4,7 +4,7 @@
 
 RIPPLE is a free, browser-based "what if" simulator for a small supply chain. You break something (a port slows down, a supplier stops, or demand spikes), and RIPPLE plays out the next 90 days for four different responses. It then shows how many customer orders each response fills and what each one costs.
 
-**[Open RIPPLE in your browser](https://relaywright.github.io/ripple/)** · [Watch the 22-second walkthrough](artifacts/ripple-walkthrough.mp4) · [Read the user guide](docs/GUIDE.md)
+**[Open RIPPLE in your browser](https://samalbanese.github.io/ripple/)** · [Watch the 22-second walkthrough](artifacts/ripple-walkthrough.mp4) · [Read the user guide](docs/GUIDE.md)
 
 ![RIPPLE's stress lab: a supply network map, inventory chart, and four response strategies](artifacts/ripple-desktop.png)
 
@@ -187,7 +187,7 @@ npm run test:e2e
 
 ## Built with AI, with the work visible
 
-relaywright started RIPPLE to turn an e-commerce operations background into a useful, inspectable product, and set its goal and quality bar: a polished working experience, meaningful business trade-offs, and source code other people can evaluate.
+Sam Albanese started RIPPLE to turn an e-commerce operations background into a useful, inspectable product, and set its goal and quality bar: a polished working experience, meaningful business trade-offs, and source code other people can evaluate.
 
 AI agents wrote the implementation, tests, and documentation. The simulation source, written assumptions, reproducible experiments, and release checks make that work reviewable. RIPPLE does not claim production customers or measured business savings.
 
