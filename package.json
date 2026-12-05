@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "check": "tsc -b && vitest run",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "verify": "npm run check && npm run format:check && npm run build && npm run test:e2e"
   },
   "engines": {
     "node": ">=22.12.0"

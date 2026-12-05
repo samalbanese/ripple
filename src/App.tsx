@@ -31,7 +31,14 @@ import {
   Waves,
   X,
 } from 'lucide-react';
-import { DEFAULT_SCENARIO, POLICIES, PRESETS } from './simulation';
+import {
+  BUFFER_DAYS,
+  DEFAULT_SCENARIO,
+  POLICIES,
+  PRESETS,
+  RESPONSE_TIMING,
+  SCENARIO_LIMITS as LIMITS,
+} from './simulation';
 import { ATLAS_TRIALS } from './simulation/atlas';
 import type { ExperimentResult, PolicyId, Scenario } from './simulation/types';
 import NetworkMap from './components/NetworkMap';
@@ -63,7 +70,7 @@ const tour = [
   {
     icon: Ship,
     title: 'Start with a broken port.',
-    body: 'The default experiment cuts Los Angeles port capacity for 21 days. Press play or drag the timeline to watch stock drain and recover. Select a city on the map to see its role.',
+    body: `The default experiment cuts Los Angeles port capacity for ${DEFAULT_SCENARIO.duration} days. Press play or drag the timeline to watch stock drain and recover. Select a city on the map to see its role.`,
   },
   {
     icon: GitBranch,
@@ -443,8 +450,8 @@ export default function App() {
             <input
               id="severity"
               type="range"
-              min="0"
-              max="100"
+              min={LIMITS.severity.min * 100}
+              max={LIMITS.severity.max * 100}
               step="any"
               value={scenario.severity * 100}
               disabled={scenario.disruption === 'none' || tab === 'atlas'}
@@ -470,8 +477,8 @@ export default function App() {
             <input
               id="stock"
               type="range"
-              min="0"
-              max="60"
+              min={LIMITS.initialStockDays.min}
+              max={LIMITS.initialStockDays.max}
               step="any"
               value={scenario.initialStockDays}
               onChange={(e) => update({ initialStockDays: Number(e.target.value) })}
@@ -488,13 +495,14 @@ export default function App() {
                 <input
                   aria-label="Daily demand"
                   type="number"
-                  min="10"
-                  max="10000"
+                  min={LIMITS.dailyDemand.min}
+                  max={LIMITS.dailyDemand.max}
                   step="any"
                   value={scenario.dailyDemand}
                   onChange={(e) => {
                     const v = Number(e.target.value);
-                    if (v >= 10 && v <= 10000) update({ dailyDemand: v });
+                    if (v >= LIMITS.dailyDemand.min && v <= LIMITS.dailyDemand.max)
+                      update({ dailyDemand: v });
                   }}
                 />
               </label>
@@ -503,13 +511,14 @@ export default function App() {
                 <input
                   aria-label="Demand variability"
                   type="number"
-                  min="0"
-                  max="60"
+                  min={LIMITS.demandVolatility.min * 100}
+                  max={LIMITS.demandVolatility.max * 100}
                   step="any"
                   value={Number((scenario.demandVolatility * 100).toFixed(8))}
                   onChange={(e) => {
-                    const v = Number(e.target.value);
-                    if (v >= 0 && v <= 60) update({ demandVolatility: v / 100 });
+                    const v = Number(e.target.value) / 100;
+                    if (v >= LIMITS.demandVolatility.min && v <= LIMITS.demandVolatility.max)
+                      update({ demandVolatility: v });
                   }}
                 />
               </label>
@@ -518,12 +527,13 @@ export default function App() {
                 <input
                   aria-label="Random seed"
                   type="number"
-                  min="0"
-                  max="4294967295"
+                  min={LIMITS.seed.min}
+                  max={LIMITS.seed.max}
                   value={scenario.seed}
                   onChange={(e) => {
                     const v = Number(e.target.value);
-                    if (Number.isInteger(v) && v >= 0 && v <= 4294967295) update({ seed: v });
+                    if (Number.isInteger(v) && v >= LIMITS.seed.min && v <= LIMITS.seed.max)
+                      update({ seed: v });
                   }}
                 />
               </label>
@@ -1238,9 +1248,10 @@ export default function App() {
                 <span className="eyebrow">03 / THE TRADE-OFF</span>
                 <h3>Resilience has a price.</h3>
                 <p>
-                  Buffer stock buys 10 extra days of inventory before the event. Rerouting responds
-                  after 3 days, using Newark at extra cost. Diversification responds after 5 days by
-                  shifting new orders to Mexico.
+                  Buffer stock buys {BUFFER_DAYS} extra days of inventory before the event.
+                  Rerouting responds after {RESPONSE_TIMING.rerouteAfterDays} days, using Newark at
+                  extra cost. Diversification responds after {RESPONSE_TIMING.diversifyAfterDays}{' '}
+                  days by shifting new orders to Mexico.
                 </p>
                 <p>
                   {tab === 'atlas'

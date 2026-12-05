@@ -5,9 +5,35 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
 import atlas from 'world-atlas/countries-110m.json';
 import { Anchor, ArrowUpRight, Compass, Factory, Warehouse } from 'lucide-react';
 import type { PolicyId, Scenario } from '../simulation/types';
+import {
+  BUFFER_DAYS,
+  DETOUR_DAYS,
+  DIVERSIFIED_SHARES,
+  LA_CAPACITY_FACTOR,
+  LA_NOMINAL_SHARE,
+  RESPONSE_TIMING,
+  ROUTES,
+} from '../simulation';
 import { NETWORK_NODES, NODE_BY_ID } from '../data/network';
 import type { NetworkNode } from '../data/network';
 import './network-map.css';
+
+const PLANNED_PERCENT = ROUTES.map((route) => Math.round(route.share * 100));
+const DIVERSIFIED_PERCENT = DIVERSIFIED_SHARES.map((share) => Math.round(share * 100));
+const NUMBER_WORDS = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+];
+const dayWord = (days: number) => NUMBER_WORDS[days] ?? String(days);
 
 interface NetworkMapProps {
   scenario: Scenario;
@@ -83,11 +109,14 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
     policy === 'reroute' &&
     scenario.disruption === 'port' &&
     hasEvent &&
-    day >= scenario.startDay + 3 &&
+    day >= scenario.startDay + RESPONSE_TIMING.rerouteAfterDays &&
     day < scenario.startDay + scenario.duration;
-  const diversified = policy === 'diversify' && hasEvent && day >= scenario.startDay + 5;
+  const diversified =
+    policy === 'diversify' &&
+    hasEvent &&
+    day >= scenario.startDay + RESPONSE_TIMING.diversifyAfterDays;
   const gateway = rerouted ? 'newark' : 'la';
-  const shares = diversified ? [35, 20, 45] : [65, 25, 10];
+  const shares = diversified ? DIVERSIFIED_PERCENT : PLANNED_PERCENT;
   const impactedNode = active
     ? (
         {
@@ -104,7 +133,7 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
     selected.kind === 'supplier' ? Factory : selected.kind === 'warehouse' ? Warehouse : Anchor;
 
   const routes = useMemo<Route[]>(() => {
-    const supplyShares = diversified ? [35, 20, 45] : [65, 25, 10];
+    const supplyShares = diversified ? DIVERSIFIED_PERCENT : PLANNED_PERCENT;
     const oceanGate = rerouted ? 'newark' : 'la';
     const portAffected = active && scenario.disruption === 'port' && !rerouted;
     // Waypoints communicate the alternate ocean gateway without implying a navigable route.
@@ -164,17 +193,19 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
   }, [playing, reducedMotion]);
 
   const supplierIndex = ['shenzhen', 'hcmc', 'monterrey'].indexOf(selected.id);
-  const nominalDays = selected.id === 'shenzhen' ? 22 : selected.id === 'hcmc' ? 25 : 7;
+  const nominalDays = supplierIndex >= 0 ? ROUTES[supplierIndex].lead : 0;
   const metric =
     supplierIndex >= 0
       ? `${shares[supplierIndex]}%`
       : selected.id === 'chicago'
         ? scenario.dailyDemand.toLocaleString()
         : selected.id === 'la'
-          ? Math.round(scenario.dailyDemand * 1.125).toLocaleString()
+          ? Math.round(
+              scenario.dailyDemand * LA_NOMINAL_SHARE * LA_CAPACITY_FACTOR,
+            ).toLocaleString()
           : selected.id === 'newark'
-            ? '+6d'
-            : '7d';
+            ? `+${DETOUR_DAYS}d`
+            : `${ROUTES[2].lead}d`;
   const metricLabel =
     supplierIndex >= 0
       ? 'planned order share'
@@ -187,11 +218,11 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
             : 'nominal Mexico transit';
   const detail =
     selected.kind === 'supplier'
-      ? `${nominalDays + (rerouted && selected.id !== 'monterrey' ? 6 : 0)} days nominal to Chicago, via ${selected.id === 'monterrey' ? 'Houston' : NODE_BY_ID[gateway].name}.`
+      ? `${nominalDays + (rerouted && selected.id !== 'monterrey' ? DETOUR_DAYS : 0)} days nominal to Chicago, via ${selected.id === 'monterrey' ? 'Houston' : NODE_BY_ID[gateway].name}.`
       : selected.id === 'la'
         ? 'Ocean arrivals share a capacity-limited port, then travel inland to Chicago.'
         : selected.id === 'newark'
-          ? 'Alternate ocean gateway. Rerouting starts three days after a port shock.'
+          ? `Alternate ocean gateway. Rerouting starts ${dayWord(RESPONSE_TIMING.rerouteAfterDays)} days after a port shock.`
           : selected.id === 'houston'
             ? 'Nearshore supply enters through Houston and continues to the warehouse.'
             : 'All supply meets demand here. Unfilled demand becomes lost sales.';
@@ -210,22 +241,22 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
         : 'Shock window complete';
   const policyNote =
     policy === 'buffer'
-      ? 'Buffer policy: 10 extra stock-days at the warehouse.'
+      ? `Buffer policy: ${BUFFER_DAYS} extra stock-days at the warehouse.`
       : policy === 'reroute'
         ? rerouted
           ? 'New orders and eligible ocean cargo use Newark; queued freight stays in Los Angeles.'
           : scenario.disruption !== 'port' || !hasEvent
             ? 'Rerouting responds to port disruptions only.'
-            : day < scenario.startDay + 3
-              ? `Alternate routing begins day ${scenario.startDay + 4}, if the port shock is still active.`
+            : day < scenario.startDay + RESPONSE_TIMING.rerouteAfterDays
+              ? `Alternate routing begins day ${scenario.startDay + RESPONSE_TIMING.rerouteAfterDays + 1}, if the port shock is still active.`
               : 'New ocean orders use Los Angeles. Earlier rerouted cargo keeps its route.'
         : policy === 'diversify'
           ? diversified
-            ? 'Planned orders now use a 35 / 20 / 45 supplier split. Earlier cargo keeps its route.'
+            ? `Planned orders now use a ${DIVERSIFIED_PERCENT.join(' / ')} supplier split. Earlier cargo keeps its route.`
             : hasEvent
-              ? `Supplier mix changes five days after the shock, on day ${scenario.startDay + 6}.`
-              : 'Supplier mix stays at 65 / 25 / 10 without a shock.'
-          : 'Target mix: 65% Shenzhen · 25% Ho Chi Minh City · 10% Monterrey.';
+              ? `Supplier mix changes ${dayWord(RESPONSE_TIMING.diversifyAfterDays)} days after the shock, on day ${scenario.startDay + RESPONSE_TIMING.diversifyAfterDays + 1}.`
+              : `Supplier mix stays at ${PLANNED_PERCENT.join(' / ')} without a shock.`
+          : `Target mix: ${PLANNED_PERCENT[0]}% Shenzhen · ${PLANNED_PERCENT[1]}% Ho Chi Minh City · ${PLANNED_PERCENT[2]}% Monterrey.`;
 
   return (
     <div className="ripple-map" data-playing={playing && !reducedMotion}>

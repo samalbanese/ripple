@@ -10,35 +10,86 @@ import type {
 export type * from './types';
 
 export const MODEL_VERSION = '1.0.0';
+
+export type RouteId = 'shenzhen' | 'vietnam' | 'mexico';
+export interface Route {
+  id: RouteId;
+  /** Typical days from supplier to the Chicago warehouse, including the inland leg for ocean routes. */
+  lead: number;
+  /** Planned share of each day's orders. Shares add up to 1. */
+  share: number;
+  /** Most the supplier can produce per day, as a fraction of baseline daily demand. */
+  capacity: number;
+  /** Shipping cost per unit, in dollars. */
+  freight: number;
+  /** Purchase price relative to the scenario's unitCost. */
+  purchaseMultiplier: number;
+}
+/** The simulated network. The map and its copy read these values; never repeat them by hand. */
+export const ROUTES: readonly Route[] = [
+  { id: 'shenzhen', lead: 22, share: 0.65, capacity: 0.75, freight: 2.4, purchaseMultiplier: 1 },
+  { id: 'vietnam', lead: 25, share: 0.25, capacity: 0.3, freight: 2.7, purchaseMultiplier: 1.05 },
+  { id: 'mexico', lead: 7, share: 0.1, capacity: 0.15, freight: 3.6, purchaseMultiplier: 1.22 },
+];
+export const DIVERSIFIED_SHARES = [0.35, 0.2, 0.45] as const;
+export const DIVERSIFIED_CAPACITIES = [0.75, 0.3, 0.9] as const;
+/** Response timing, in days after the disruption starts. */
+export const RESPONSE_TIMING = {
+  rerouteAfterDays: 3,
+  diversifyAfterDays: 5,
+  /** Every policy sees a demand surge after the same planning delay. */
+  demandPlanningDelayDays: 3,
+} as const;
+export const BUFFER_DAYS = 10;
+export const DETOUR_DAYS = 6;
+export const DETOUR_FREIGHT = 4.8;
+export const INLAND_DAYS = 4;
+/** Los Angeles normally handles the ocean share of demand, with spare capacity on top. */
+export const LA_NOMINAL_SHARE = 0.9;
+export const LA_CAPACITY_FACTOR = 1.25;
+
+/** Input limits. The validator and the sidebar controls both read these. */
+export const SCENARIO_LIMITS = {
+  nameLength: 100,
+  horizon: { min: 30, max: 180 },
+  severity: { min: 0, max: 1 },
+  dailyDemand: { min: 10, max: 10_000 },
+  demandVolatility: { min: 0, max: 0.6 },
+  initialStockDays: { min: 0, max: 60 },
+  unitRevenue: { min: 1, max: 10_000 },
+  unitCostMin: 0.01,
+  holdingCost: { min: 0, max: 100 },
+  seed: { min: 0, max: 0xffff_ffff },
+  trials: { min: 1, max: 500 },
+} as const;
+
+const percentOf = (share: number) => Math.round(share * 100);
+const usd = (value: number) => `$${value.toFixed(2)}`;
+
 export const POLICIES: Policy[] = [
   {
     id: 'baseline',
     name: 'Stay the course',
     shortName: 'Baseline',
     description: 'Change nothing: same suppliers, same stock. The benchmark for the others.',
-    color: '#8fa1b5',
   },
   {
     id: 'buffer',
     name: 'Build a buffer',
     shortName: 'Buffer',
-    description: 'Buy 10 extra days of stock before the disruption.',
-    color: '#e6b96a',
+    description: `Buy ${BUFFER_DAYS} extra days of stock before the disruption.`,
   },
   {
     id: 'reroute',
     name: 'Change the route',
     shortName: 'Reroute',
-    description:
-      'After 3 days, divert eligible ocean cargo to Newark. Add 6 transit days and freight cost.',
-    color: '#77cbb9',
+    description: `After ${RESPONSE_TIMING.rerouteAfterDays} days, divert eligible ocean cargo to Newark. Add ${DETOUR_DAYS} transit days and ${usd(DETOUR_FREIGHT)} freight per unit.`,
   },
   {
     id: 'diversify',
     name: 'Diversify supply',
     shortName: 'Diversify',
-    description: 'After 5 days, shift new orders toward Mexico, with higher purchasing costs.',
-    color: '#ad9ef5',
+    description: `After ${RESPONSE_TIMING.diversifyAfterDays} days, shift new orders toward Mexico (${percentOf(DIVERSIFIED_SHARES[2])}% of the mix), with higher purchasing costs.`,
   },
 ];
 
@@ -143,10 +194,12 @@ export function validateScenario(input: unknown): Scenario {
   if (
     typeof value.name !== 'string' ||
     value.name.trim().length === 0 ||
-    value.name.length > 100 ||
+    value.name.length > SCENARIO_LIMITS.nameLength ||
     /[\u0000-\u001f\u007f]/u.test(value.name)
   )
-    throw new Error('Scenario name must contain 1–100 printable characters.');
+    throw new Error(
+      `Scenario name must contain 1–${SCENARIO_LIMITS.nameLength} printable characters.`,
+    );
   if (typeof value.disruption !== 'string' || !DISRUPTIONS.has(value.disruption))
     throw new Error('Disruption must be port, supplier, demand, or none.');
   const number = (field: string, minimum: number, maximum: number, integer = false): number => {
@@ -164,42 +217,23 @@ export function validateScenario(input: unknown): Scenario {
     }
     return result;
   };
-  const horizon = number('horizon', 30, 180, true);
+  const limit = SCENARIO_LIMITS;
+  const horizon = number('horizon', limit.horizon.min, limit.horizon.max, true);
   const startDay = number('startDay', 0, horizon - 1, true);
   number('duration', 1, horizon - startDay, true);
-  number('severity', 0, 1);
-  number('dailyDemand', 10, 10_000);
-  number('demandVolatility', 0, 0.6);
-  number('initialStockDays', 0, 60);
-  const revenue = number('unitRevenue', 1, 10_000);
-  number('unitCost', 0.01, revenue);
-  number('holdingCost', 0, 100);
-  number('seed', 0, 0xffff_ffff, true);
-  number('trials', 1, 500, true);
+  number('severity', limit.severity.min, limit.severity.max);
+  number('dailyDemand', limit.dailyDemand.min, limit.dailyDemand.max);
+  number('demandVolatility', limit.demandVolatility.min, limit.demandVolatility.max);
+  number('initialStockDays', limit.initialStockDays.min, limit.initialStockDays.max);
+  const revenue = number('unitRevenue', limit.unitRevenue.min, limit.unitRevenue.max);
+  number('unitCost', limit.unitCostMin, revenue);
+  number('holdingCost', limit.holdingCost.min, limit.holdingCost.max);
+  number('seed', limit.seed.min, limit.seed.max, true);
+  number('trials', limit.trials.min, limit.trials.max, true);
   return { ...value, name: value.name.trim() } as unknown as Scenario;
 }
 
-type RouteId = 'shenzhen' | 'vietnam' | 'mexico';
 type Gateway = 'los-angeles' | 'newark' | 'houston';
-interface Route {
-  id: RouteId;
-  lead: number;
-  share: number;
-  capacity: number;
-  freight: number;
-  purchaseMultiplier: number;
-}
-const ROUTES: readonly Route[] = [
-  { id: 'shenzhen', lead: 22, share: 0.65, capacity: 0.75, freight: 2.4, purchaseMultiplier: 1 },
-  { id: 'vietnam', lead: 25, share: 0.25, capacity: 0.3, freight: 2.7, purchaseMultiplier: 1.05 },
-  { id: 'mexico', lead: 7, share: 0.1, capacity: 0.15, freight: 3.6, purchaseMultiplier: 1.22 },
-];
-const DIVERSIFIED_SHARES = [0.35, 0.2, 0.45] as const;
-const DIVERSIFIED_CAPACITIES = [0.75, 0.3, 0.9] as const;
-const DETOUR_DAYS = 6;
-const DETOUR_FREIGHT = 4.8;
-const INLAND_DAYS = 4;
-const BUFFER_DAYS = 10;
 
 interface Shipment {
   route: RouteId;
@@ -294,10 +328,10 @@ function findRecovery(sample: DaySnapshot[], scenario: Scenario): number | null 
   if (scenario.disruption === 'none' || scenario.severity === 0) return null;
   const firstPostEventDay = scenario.startDay + scenario.duration;
   for (let day = firstPostEventDay; day <= scenario.horizon - 7; day++) {
-    const window = sample.slice(day, day + 7);
-    const totalDemand = window.reduce((total, snapshot) => total + snapshot.demand, 0);
-    const served = window.reduce((total, snapshot) => total + snapshot.fulfilled, 0);
-    if (window.every((snapshot) => snapshot.serviceLevel >= 0.95) && served / totalDemand >= 0.98)
+    const week = sample.slice(day, day + 7);
+    const totalDemand = week.reduce((total, snapshot) => total + snapshot.demand, 0);
+    const served = week.reduce((total, snapshot) => total + snapshot.fulfilled, 0);
+    if (week.every((snapshot) => snapshot.serviceLevel >= 0.95) && served / totalDemand >= 0.98)
       return day;
   }
   return null;
@@ -377,11 +411,14 @@ function simulateValidatedTrial(scenario: Scenario, policy: PolicyId, trial: num
       policy === 'reroute' &&
       scenario.disruption === 'port' &&
       eventPresent &&
-      day >= scenario.startDay + 3 &&
+      day >= scenario.startDay + RESPONSE_TIMING.rerouteAfterDays &&
       day < scenario.startDay + scenario.duration;
-    const diversified = policy === 'diversify' && eventPresent && day >= scenario.startDay + 5;
+    const diversified =
+      policy === 'diversify' &&
+      eventPresent &&
+      day >= scenario.startDay + RESPONSE_TIMING.diversifyAfterDays;
 
-    if (diverting && day === scenario.startDay + 3) {
+    if (diverting && day === scenario.startDay + RESPONSE_TIMING.rerouteAfterDays) {
       for (const shipment of shipments) {
         if (
           shipment.gateway === 'los-angeles' &&
@@ -396,11 +433,12 @@ function simulateValidatedTrial(scenario: Scenario, policy: PolicyId, trial: num
       }
     }
 
-    // Every policy observes the demand step after the same three-day planning delay.
+    // Every policy observes the demand step after the same planning delay.
+    const planningDelay = RESPONSE_TIMING.demandPlanningDelayDays;
     const demandPlan =
       scenario.disruption === 'demand' &&
-      day >= scenario.startDay + 3 &&
-      day < scenario.startDay + scenario.duration + 3
+      day >= scenario.startDay + planningDelay &&
+      day < scenario.startDay + scenario.duration + planningDelay
         ? dailyDemand * (1 + scenario.severity)
         : dailyDemand;
     ROUTES.forEach((route, routeIndex) => {
@@ -425,8 +463,8 @@ function simulateValidatedTrial(scenario: Scenario, policy: PolicyId, trial: num
 
     let portCapacity =
       dailyDemand *
-      0.9 *
-      1.25 *
+      LA_NOMINAL_SHARE *
+      LA_CAPACITY_FACTOR *
       (eventActive && scenario.disruption === 'port' ? 1 - scenario.severity : 1);
     const inland: Shipment[] = [];
     // FIFO by actual gateway arrival; a disrupted cohort cannot jump the queue.

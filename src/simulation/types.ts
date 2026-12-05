@@ -22,7 +22,6 @@ export interface Policy {
   name: string;
   shortName: string;
   description: string;
-  color: string;
 }
 export interface DaySnapshot {
   day: number;
