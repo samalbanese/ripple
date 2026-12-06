@@ -1,6 +1,6 @@
 /**
  * Project rules that used to live as prose in AGENTS.md, CONTRIBUTING.md,
- * docs/CUSTOMIZING.md and docs/design-system.md. Each failure message says
+ * docs/CUSTOMIZING.md and the former docs/design-system.md. Each failure message says
  * what the rule protects, so the message is the documentation.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -164,6 +164,24 @@ describe('styles follow the design system', () => {
     expect(
       added,
       'Reuse an existing palette color. If a new one is truly needed, add it to tests/rules/approved-colors.json in the same change so review sees it.',
+    ).toEqual([]);
+  });
+
+  it('puts every table inside WideTable so phones get a scroll cue', () => {
+    const bare = tsx
+      .filter((file) => file.endsWith('.tsx'))
+      .flatMap((file) => {
+        const text = read(file);
+        return [...text.matchAll(/<table\b/g)]
+          .filter(({ index }) => {
+            const before = text.slice(0, index);
+            return before.lastIndexOf('<WideTable') <= before.lastIndexOf('</WideTable>');
+          })
+          .map(({ index }) => `${rel(file)}:${text.slice(0, index).split('\n').length}`);
+      });
+    expect(
+      bare,
+      'Wrap tables in <WideTable label="..."> (src/components/WideTable.tsx). On a 390px phone a wide table hides columns; WideTable says so and makes the table keyboard-scrollable.',
     ).toEqual([]);
   });
 });

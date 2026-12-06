@@ -1323,12 +1323,23 @@ h1 > span {
   color: #65745e;
   max-width: 620px;
 }
+.wide-table {
+  margin: 26px 0 30px;
+}
+.wide-table__hint {
+  margin: 0 0 8px;
+  font-size: var(--type-label);
+  color: var(--muted);
+}
 .table-scroll {
   width: 100%;
   overflow-x: auto;
-  margin: 26px 0 30px;
   border: 1px solid #e0e6d7;
   border-radius: 8px;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid #368476;
+  outline-offset: 4px;
 }
 .table-scroll table {
   width: 100%;

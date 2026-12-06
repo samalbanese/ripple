@@ -45,6 +45,7 @@ import NetworkMap from './components/NetworkMap';
 import InventoryChart from './components/InventoryChart';
 import Dialog from './components/Dialog';
 import ResilienceAtlas from './components/ResilienceAtlas';
+import WideTable from './components/WideTable';
 import { decodeAtlas, encodeAtlas, parseAtlasManifest } from './lib/atlas-export';
 import type { AtlasManifest } from './lib/atlas-export';
 import { dollars, number, percent } from './lib/format';
@@ -1019,7 +1020,7 @@ export default function App() {
                 </div>
                 {result && baseline && (
                   <>
-                    <div className="table-scroll">
+                    <WideTable label="Strategy comparison">
                       <table>
                         <thead>
                           <tr>
@@ -1071,7 +1072,7 @@ export default function App() {
                           ))}
                         </tbody>
                       </table>
-                    </div>
+                    </WideTable>
                     <div className="cost-section">
                       <div>
                         <h3>What are you paying for?</h3>

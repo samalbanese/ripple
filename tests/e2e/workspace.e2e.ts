@@ -125,6 +125,26 @@ test('compares policy outcomes and returns from the comparison to a selected str
   await expect(page.getByLabel('Simulation day', { exact: true })).toBeVisible();
 });
 
+test('tells phone readers when the comparison table hides columns', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await page.getByRole('button', { name: 'Compare strategies', exact: true }).click();
+  const region = page.getByRole('region', { name: 'Strategy comparison' });
+  await expect(region.getByRole('table')).toBeVisible();
+  const overflows = await region.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+  if (page.viewportSize()!.width < 600) expect(overflows).toBe(true);
+  const hint = page.getByText('Scroll sideways to see every column.');
+  if (!overflows) {
+    await expect(hint).toHaveCount(0);
+    return;
+  }
+  await expect(hint).toBeVisible();
+  await region.focus();
+  await expect(region).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
 test('supports keyboard replay and map inspection', async ({ page }) => {
   await page.goto('/');
   await ready(page);
