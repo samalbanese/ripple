@@ -169,7 +169,6 @@ npm run test:e2e
 | [Resilience atlas reference](docs/ATLAS.md) | Understand exactly how the atlas grid, target, and coverage work.         |
 | [Model reference](docs/MODEL.md)            | See every equation, assumption, and input limit.                          |
 | [Architecture](docs/ARCHITECTURE.md)        | Understand how the code is organized and why.                             |
-| [Design system](docs/design-system.md)      | Follow the visual and accessibility rules.                                |
 | [Demo script](docs/SHOWCASE.md)             | Present RIPPLE to someone in two minutes.                                 |
 | [Release evidence](docs/RELEASE.md)         | See what was checked for each release.                                    |
 
