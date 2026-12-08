@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "US2": ["no server-side account"]
+  }
+}

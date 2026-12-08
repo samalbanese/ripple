@@ -45,7 +45,6 @@ export default function InventoryChart({
     <div className="inventory-chart">
       <div className="chart-heading">
         <div>
-          <span className="eyebrow">THE RIPPLE EFFECT</span>
           <h2>Inventory, over time</h2>
         </div>
         <div className="chart-readout">

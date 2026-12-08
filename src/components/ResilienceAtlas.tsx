@@ -287,10 +287,10 @@ export default function ResilienceAtlas({
     >
       <header className="atlas-heading">
         <div>
-          <span className="atlas-eyebrow">
-            <Layers3 size={13} aria-hidden="true" /> RESILIENCE ATLAS
-          </span>
           <h1>Good plans have limits.</h1>
+          <span className="atlas-eyebrow">
+            <Layers3 size={13} aria-hidden="true" /> Resilience atlas
+          </span>
           <p>
             One experiment tests one disruption. The atlas tests up to 36 versions of it, from a
             1-day blip to a 60-day crisis, and shows the cheapest response that still fills enough
@@ -304,8 +304,8 @@ export default function ResilienceAtlas({
 
       {scenario.disruption === 'none' ? (
         <div className="atlas-choose">
-          <span className="atlas-eyebrow">CHOOSE THE PRESSURE TO TEST</span>
           <h2>A quiet quarter has no shock to map.</h2>
+          <span className="atlas-eyebrow">Choose the pressure to test</span>
           <p>
             Start with a disruption. The Atlas will test its duration and severity while keeping
             other assumptions fixed.
@@ -412,20 +412,20 @@ export default function ResilienceAtlas({
             <div className="atlas-map-card">
               <div className="atlas-map-heading">
                 <div>
-                  <span className="atlas-eyebrow">THE DECISION SURFACE</span>
                   <h2>{DISRUPTION_NAMES[scenario.disruption]}</h2>
+                  <span className="atlas-eyebrow">The decision surface</span>
                 </div>
                 <span className={`atlas-scan-badge ${running ? 'is-running' : ''}`}>
                   <i />
                   {completedResult
-                    ? 'SCAN COMPLETE'
+                    ? 'Scan complete'
                     : running
-                      ? 'SCANNING'
+                      ? 'Scanning'
                       : status === 'cancelled'
-                        ? 'INCOMPLETE'
+                        ? 'Incomplete'
                         : status === 'error'
-                          ? 'STOPPED'
-                          : 'READY TO SCAN'}
+                          ? 'Stopped'
+                          : 'Ready to scan'}
                 </span>
               </div>
               <p className="atlas-map-rule">
@@ -440,8 +440,8 @@ export default function ResilienceAtlas({
                 </span>
               </p>
               <div className="atlas-axis-titles">
-                <span>SEVERITY ↑</span>
-                <span>DISRUPTION DURATION →</span>
+                <span>Severity ↑</span>
+                <span>Disruption duration →</span>
               </div>
               {shownPlan && (
                 <div
@@ -568,7 +568,7 @@ export default function ResilienceAtlas({
                 <span className="atlas-tie-legend">= shared lowest cost</span>
               </div>
               <div className="atlas-fixed-inputs">
-                <span className="atlas-eyebrow">HELD CONSTANT</span>
+                <span className="atlas-eyebrow">Held constant</span>
                 <span>{shownPlan?.baseScenario.horizon ?? scenario.horizon}-day horizon</span>
                 <span>
                   Shock starts day {(shownPlan?.baseScenario.startDay ?? scenario.startDay) + 1}
@@ -585,7 +585,7 @@ export default function ResilienceAtlas({
 
             <section className="atlas-inspector" aria-label="Selected atlas case">
               <div className="atlas-inspector-heading">
-                <span className="atlas-eyebrow">CASE INSPECTOR</span>
+                <span className="atlas-eyebrow">Case inspector</span>
                 <span>
                   {selectedCell
                     ? `D${selectedCell.duration} / S${Math.round(selectedCell.severity * 100)}`
@@ -670,7 +670,7 @@ export default function ResilienceAtlas({
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </button>
                       <p>
-                        Exact inputs · same seed · 30 trials per strategy.
+                        Exact inputs, same seed, 30 trials per strategy.
                         {!selectedRank.winner
                           ? ' This selection is for inspection, not a qualifying recommendation.'
                           : ''}
@@ -707,12 +707,12 @@ export default function ResilienceAtlas({
           {summary && completedResult && (
             <section className="atlas-summary" aria-label="Atlas coverage summary">
               <div className="atlas-summary-lead">
-                <span className="atlas-eyebrow">COVERAGE, NOT PROBABILITY</span>
                 <h2>
                   <strong>{summary.qualifyingCells}</strong>
                   <span> / {summary.totalCells}</span>
                 </h2>
                 <p>sampled cases have at least one strategy meeting your target.</p>
+                <span className="atlas-eyebrow">Coverage, not probability</span>
                 {summary.noQualifyingCells > 0 && (
                   <small>
                     {summary.noQualifyingCells}{' '}

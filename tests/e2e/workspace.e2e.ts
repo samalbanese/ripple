@@ -152,7 +152,7 @@ test('supports keyboard replay and map inspection', async ({ page }) => {
   await day.focus();
   await day.press('Home');
   await expect(day).toHaveValue('0');
-  await expect(page.locator('.day-inspector')).toContainText('Replay · day 1');
+  await expect(page.locator('.day-inspector')).toContainText('Replay day 1');
   await day.press('ArrowRight');
   await expect(day).toHaveValue('1');
   const shenzhen = page.getByRole('button', { name: /^Inspect Shenzhen,/ });

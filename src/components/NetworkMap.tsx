@@ -256,14 +256,14 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
             : hasEvent
               ? `Supplier mix changes ${dayWord(RESPONSE_TIMING.diversifyAfterDays)} days after the shock, on day ${scenario.startDay + RESPONSE_TIMING.diversifyAfterDays + 1}.`
               : `Supplier mix stays at ${PLANNED_PERCENT.join(' / ')} without a shock.`
-          : `Target mix: ${PLANNED_PERCENT[0]}% Shenzhen · ${PLANNED_PERCENT[1]}% Ho Chi Minh City · ${PLANNED_PERCENT[2]}% Monterrey.`;
+          : `Target mix: ${PLANNED_PERCENT[0]}% Shenzhen, ${PLANNED_PERCENT[1]}% Ho Chi Minh City, ${PLANNED_PERCENT[2]}% Monterrey.`;
 
   return (
     <div className="ripple-map" data-playing={playing && !reducedMotion}>
       <div className="ripple-map__stage">
         <div className="ripple-map__heading">
           <div className="ripple-map__eyebrow">
-            <Compass size={14} aria-hidden="true" /> WHERE GOODS FLOW
+            <Compass size={14} aria-hidden="true" /> Where goods flow
           </div>
           <p>One product. Three origins.</p>
         </div>
@@ -396,10 +396,10 @@ export default function NetworkMap({ scenario, policy, day, playing }: NetworkMa
                   {node.kind === 'supplier'
                     ? `${shares[['shenzhen', 'hcmc', 'monterrey'].indexOf(node.id)]}% planned share`
                     : node.kind === 'warehouse'
-                      ? 'WAREHOUSE'
+                      ? 'Warehouse'
                       : node.id === 'newark' && !rerouted
-                        ? 'ALTERNATE'
-                        : 'GATEWAY'}
+                        ? 'Alternate'
+                        : 'Gateway'}
                 </text>
               </g>
             );

@@ -25,7 +25,6 @@ import {
   Share2,
   ShieldCheck,
   Ship,
-  Sparkles,
   TrendingUp,
   Upload,
   Waves,
@@ -379,10 +378,9 @@ export default function App() {
               <strong>Northwind Goods</strong>
               <span>Synthetic demo network</span>
             </div>
-            <span className="workspace-version">01</span>
           </div>
           <div className="side-section-head">
-            <span className="eyebrow">01 / CHOOSE A DISRUPTION</span>
+            <span className="eyebrow">Choose a disruption</span>
             <CircleHelp size={14} aria-hidden="true" />
           </div>
           <div className="scenario-list">
@@ -417,7 +415,7 @@ export default function App() {
           </div>
           <div className="side-divider" />
           <div className="side-section-head">
-            <span className="eyebrow">02 / SET THE CONDITIONS</span>
+            <span className="eyebrow">Set the conditions</span>
             <Settings2 size={14} aria-hidden="true" />
           </div>
           <div className="range-field">
@@ -556,8 +554,8 @@ export default function App() {
                 </select>
               </label>
               <p>
-                Price {dollars(scenario.unitRevenue, false)} · unit cost{' '}
-                {dollars(scenario.unitCost, false)} · holding{' '}
+                Price {dollars(scenario.unitRevenue, false)}, unit cost{' '}
+                {dollars(scenario.unitCost, false)}, holding{' '}
                 {scenario.holdingCost.toLocaleString('en-US', {
                   style: 'currency',
                   currency: 'USD',
@@ -626,7 +624,7 @@ export default function App() {
             </button>
           </nav>
           <div className="topbar-right">
-            <span className="demo-tag">OPEN-SOURCE EXPERIMENT</span>
+            <span className="demo-tag">Open-source experiment</span>
             <a
               href="https://github.com/samalbanese/ripple"
               target="_blank"
@@ -652,21 +650,20 @@ export default function App() {
           <div hidden={tab === 'atlas'}>
             <div className="intro">
               <div>
-                <div className="intro-eyebrow">
-                  <span className="tiny-cross">+</span> SUPPLY CHAIN STRESS LAB{' '}
-                  <span className="intro-version">v1.1</span>
-                </div>
                 <h1>
                   Break the chain.
                   <br />
                   <span>Find a better plan.</span>
                 </h1>
+                <div className="intro-eyebrow">
+                  Supply chain stress lab <span className="intro-version">v1.1</span>
+                </div>
                 <p>
                   See what a supply-chain disruption does to stock, sales, and cost, then compare
                   four ways to respond. The company, routes, and prices are invented for learning.
                 </p>
                 <button className="atlas-entry" onClick={() => navigate('atlas')}>
-                  <span>NEW</span> Find where your strategy stops working <ArrowUpRight size={14} />
+                  <span>New</span> Find where your strategy stops working <ArrowUpRight size={14} />
                 </button>
               </div>
               <div className="intro-actions">
@@ -825,7 +822,7 @@ export default function App() {
                 <section className="network-panel" aria-label="Supply network and replay">
                   <div className="panel-topline">
                     <div>
-                      <span className="eyebrow">NETWORK / PACIFIC CORRIDOR</span>
+                      <span className="eyebrow">Pacific corridor network</span>
                       <span className="network-subtitle">
                         Three supply routes. One connected system.
                       </span>
@@ -862,7 +859,7 @@ export default function App() {
                       <RotateCcw size={15} />
                     </button>
                     <div className="day-label">
-                      <strong>DAY {String(day + 1).padStart(2, '0')}</strong>
+                      <strong>Day {String(day + 1).padStart(2, '0')}</strong>
                       <span>of {scenario.horizon}</span>
                     </div>
                     <div className="timeline">
@@ -890,14 +887,14 @@ export default function App() {
                         <span>Day {scenario.horizon}</span>
                       </div>
                     </div>
-                    <span className="replay-speed">1 DAY / TICK</span>
+                    <span className="replay-speed">1 day per tick</span>
                   </div>
                 </section>
                 <section className="strategy-section" aria-label="Recovery strategy">
                   <div className="section-heading">
                     <div>
-                      <span className="eyebrow">03 / CHANGE THE RESPONSE</span>
                       <h2>Same disruption. Different decisions.</h2>
+                      <span className="eyebrow">Change the response</span>
                     </div>
                     <button className="text-button" onClick={() => navigate('compare')}>
                       Compare strategies
@@ -940,10 +937,6 @@ export default function App() {
                       }}
                     />
                     <div className="decision-card">
-                      <div className="decision-top">
-                        <span className="eyebrow">THE DECISION BRIEF</span>
-                        <Sparkles size={16} />
-                      </div>
                       <h2>
                         {bestPolicy?.name ?? 'Calculating'}
                         <span>
@@ -952,6 +945,9 @@ export default function App() {
                             : 'changes the outcome.'}
                         </span>
                       </h2>
+                      <div className="decision-top">
+                        <span className="eyebrow">Decision brief</span>
+                      </div>
                       <p>
                         {savings > 1 ? (
                           <>
@@ -994,7 +990,7 @@ export default function App() {
                   <div className="day-inspector">
                     <Radio size={16} />
                     <span>
-                      <strong>Replay · day {day + 1}</strong> · one seeded trial
+                      <strong>Replay day {day + 1}</strong>, one seeded trial
                     </span>
                     <span>{number(sample.received)} received</span>
                     <span>
@@ -1011,11 +1007,10 @@ export default function App() {
                 aria-busy={busy}
               >
                 <div className="comparison-intro">
-                  <span className="eyebrow">A CONTROLLED EXPERIMENT</span>
                   <h2>Make the trade-off visible.</h2>
                   <p>
-                    Every strategy faces the same demand and random seed. Lower cost can mean more
-                    lost sales. Decide which outcome matters.
+                    In this controlled experiment, every strategy faces the same demand and random
+                    seed. Lower cost can mean more lost sales. Decide which outcome matters.
                   </p>
                 </div>
                 {result && baseline && (
@@ -1214,8 +1209,8 @@ export default function App() {
             </p>
             <div className="model-grid">
               <section>
-                <span className="eyebrow">01 / THE SYSTEM</span>
                 <h3>One product. Three supply routes.</h3>
+                <span className="eyebrow">The system</span>
                 <p>
                   Shenzhen and Ho Chi Minh City supply goods through Los Angeles. Monterrey supplies
                   through Houston. All inventory is pooled at a Chicago fulfillment hub. Routes and
@@ -1227,8 +1222,8 @@ export default function App() {
                 </p>
               </section>
               <section>
-                <span className="eyebrow">02 / THE UNCERTAINTY</span>
                 <h3>Repeatable, not predictable.</h3>
+                <span className="eyebrow">The uncertainty</span>
                 <p>
                   Demand and transit times vary across{' '}
                   {tab === 'atlas'
@@ -1246,8 +1241,8 @@ export default function App() {
                 </p>
               </section>
               <section>
-                <span className="eyebrow">03 / THE TRADE-OFF</span>
                 <h3>Resilience has a price.</h3>
+                <span className="eyebrow">The trade-off</span>
                 <p>
                   Buffer stock buys {BUFFER_DAYS} extra days of inventory before the event.
                   Rerouting responds after {RESPONSE_TIMING.rerouteAfterDays} days, using Newark at
@@ -1269,8 +1264,8 @@ export default function App() {
                 )}
               </section>
               <section>
-                <span className="eyebrow">04 / THE BOUNDARIES</span>
                 <h3>A teaching tool, not a forecast.</h3>
+                <span className="eyebrow">The boundaries</span>
                 <p>
                   No live shipment data, supplier integrations, AI predictions, multi-product
                   dependencies, or inventory salvage values. Costs and timings are synthetic inputs.
@@ -1310,7 +1305,7 @@ export default function App() {
         <Dialog title="Your first experiment." onClose={() => setModal(null)}>
           <div className="tour-content">
             <span className="eyebrow">
-              {String(tourStep + 1).padStart(2, '0')} / {String(tour.length).padStart(2, '0')}
+              Step {tourStep + 1} of {tour.length}
             </span>
             <div className="tour-art">
               {(() => {
@@ -1390,7 +1385,7 @@ export default function App() {
             </button>
           </div>
           <p className="export-note">
-            Model {result.modelVersion} · {result.scenario.trials} trials per strategy · No
+            Model {result.modelVersion}, {result.scenario.trials} trials per strategy. No
             information is uploaded.
           </p>
         </Dialog>

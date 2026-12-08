@@ -42,7 +42,6 @@
   gap: 9px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: var(--type-body);
-  letter-spacing: 1.5px;
   color: #c4d6cc;
 }
 .ripple-map__heading p {
@@ -211,6 +210,7 @@
   opacity: 0.13;
   transform-box: fill-box;
   transform-origin: center;
+  /* ui-smells-allow US4: rendered only on the node hit during an active disruption, and paused unless the replay is playing */
   animation: map-shock-breathe 3.8s ease-in-out infinite;
   animation-play-state: paused;
 }
@@ -231,7 +231,6 @@
   fill: #b1cbb9;
   font-family: 'IBM Plex Mono', monospace;
   font-size: var(--map-label-size);
-  letter-spacing: 1px;
   paint-order: stroke;
   stroke: #173d3b;
   stroke-width: 3;
@@ -265,8 +264,6 @@
   color: #abc9b8;
   font-family: 'IBM Plex Mono', monospace;
   font-size: var(--type-label);
-  letter-spacing: 0.45px;
-  text-transform: uppercase;
 }
 .ripple-map__node-type {
   display: flex;
@@ -451,7 +448,6 @@
   }
   .ripple-map__eyebrow {
     font-size: var(--type-label);
-    letter-spacing: 1px;
   }
   .ripple-map__heading p {
     font-size: var(--type-body-lg);

@@ -199,11 +199,6 @@ svg {
   color: #637366;
   margin-top: 4px;
 }
-.workspace-version {
-  margin-left: auto;
-  font: var(--type-body) var(--mono);
-  color: #5f735b;
-}
 .side-section-head {
   display: flex;
   align-items: center;
@@ -213,7 +208,6 @@ svg {
 }
 .eyebrow {
   font: var(--type-label)/1.5 var(--mono);
-  letter-spacing: 1.1px;
   font-weight: 500;
 }
 .side-section-head > svg {
@@ -492,7 +486,6 @@ svg {
 }
 .demo-tag {
   font: var(--type-label) var(--mono);
-  letter-spacing: 1px;
   color: #697768;
 }
 main {
@@ -509,15 +502,10 @@ main {
 }
 .intro-eyebrow {
   font: var(--type-label) var(--mono);
-  letter-spacing: 1.6px;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
-}
-.tiny-cross {
-  font-size: var(--type-body-lg);
-  color: #729565;
+  margin: 12px 0 16px;
 }
 .intro-version {
   font-size: var(--type-label);
@@ -565,7 +553,6 @@ h1 > span {
 .how-steps span {
   grid-row: span 2;
   font: var(--type-label) var(--mono);
-  letter-spacing: 1px;
   color: #1a5553;
   background: #e3e8db;
   padding: 3px 6px;
@@ -804,7 +791,6 @@ h1 > span {
 .panel-topline .eyebrow {
   color: #b8cfc1;
   font-size: var(--type-label);
-  letter-spacing: 1px;
 }
 .network-subtitle {
   font-size: var(--type-label);
@@ -817,8 +803,6 @@ h1 > span {
   align-items: center;
   gap: 7px;
   font: var(--type-label) var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
   color: #b4dcb5;
   white-space: nowrap;
 }
@@ -924,7 +908,6 @@ h1 > span {
   font: var(--type-label) var(--mono);
   color: #90ada2;
   margin-left: 17px;
-  letter-spacing: 0.6px;
   white-space: nowrap;
 }
 .strategy-section {
@@ -938,14 +921,15 @@ h1 > span {
   margin-bottom: 16px;
 }
 .section-heading .eyebrow {
+  display: block;
   font-size: var(--type-label);
   color: #657760;
+  margin-top: 4px;
 }
 .section-heading h2 {
   font-size: var(--type-heading);
   font-weight: 600;
   letter-spacing: -0.5px;
-  margin-top: 7px;
 }
 .text-button {
   display: inline-flex;
@@ -1025,8 +1009,6 @@ h1 > span {
 .best-tag {
   display: inline-block;
   font: var(--type-label) var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.2px;
   margin-top: 9px;
   color: #325f30;
   background: #d6e8c3;
@@ -1056,15 +1038,10 @@ h1 > span {
   gap: 12px;
   margin-bottom: 15px;
 }
-.chart-heading .eyebrow {
-  font-size: var(--type-label);
-  color: #6d7f62;
-}
 .chart-heading h2 {
   font-size: var(--type-heading);
   font-weight: 600;
   letter-spacing: -0.5px;
-  margin-top: 6px;
 }
 .chart-readout {
   display: flex;
@@ -1154,6 +1131,7 @@ h1 > span {
   justify-content: space-between;
   align-items: center;
   color: #527042;
+  margin-bottom: 12px;
 }
 .decision-top .eyebrow {
   font-size: var(--type-label);
@@ -1163,7 +1141,7 @@ h1 > span {
   line-height: 1.3;
   letter-spacing: -0.7px;
   font-weight: 600;
-  margin: 20px 0 12px;
+  margin: 0 0 8px;
 }
 .decision-card h2 > span {
   display: block;
@@ -1352,7 +1330,6 @@ h1 > span {
   background: #eff3e8;
   font: var(--type-label) var(--mono);
   color: #62765c;
-  text-transform: uppercase;
 }
 .table-scroll th,
 .table-scroll td {
@@ -1376,8 +1353,6 @@ h1 > span {
 .table-scroll tbody th > span {
   display: block;
   font-size: var(--type-label);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
   font-weight: 500;
   color: #527842;
   margin-top: 7px;
@@ -1512,13 +1487,15 @@ h1 > span {
   gap: 25px 30px;
 }
 .model-grid .eyebrow {
+  display: block;
   font-size: var(--type-label);
   color: #608151;
+  margin-bottom: 12px;
 }
 .model-grid h3 {
   font-size: var(--type-body-lg);
   letter-spacing: -0.3px;
-  margin: 9px 0 12px;
+  margin: 0 0 4px;
 }
 .model-grid p {
   font-size: var(--type-body);
@@ -1814,7 +1791,6 @@ h1 > span {
   }
   .sidebar .eyebrow {
     font-size: var(--type-label);
-    letter-spacing: 0.7px;
   }
   .scenario-button {
     padding: 10px 7px;
@@ -1828,9 +1804,6 @@ h1 > span {
   }
   .workspace-label {
     gap: 7px;
-  }
-  .workspace-version {
-    display: none;
   }
   .workspace-label strong {
     font-size: var(--type-body);
@@ -1847,7 +1820,6 @@ h1 > span {
   }
   .intro-eyebrow {
     font-size: var(--type-label);
-    letter-spacing: 1px;
   }
   .intro-actions .secondary-button,
   .intro-actions .primary-button {
@@ -1960,7 +1932,7 @@ h1 > span {
     grid-column: 1/-1;
   }
   .decision-card h2 {
-    margin: 9px 0;
+    margin: 0;
     font-size: var(--type-heading-lg);
     grid-column: 1;
   }
@@ -2183,7 +2155,6 @@ h1 > span {
   }
   .intro-eyebrow {
     font-size: var(--type-label);
-    letter-spacing: 1.2px;
     margin-bottom: 17px;
   }
   .intro p {
@@ -2251,7 +2222,6 @@ h1 > span {
   }
   .panel-topline .eyebrow {
     font-size: var(--type-label);
-    letter-spacing: 0.6px;
   }
   .network-status {
     font-size: var(--type-label);
@@ -2375,7 +2345,7 @@ h1 > span {
   }
   .decision-card h2 {
     font-size: var(--type-heading-lg);
-    margin: 22px 0 15px;
+    margin: 0 0 8px;
   }
   .decision-card > p {
     font-size: var(--type-body);
@@ -2529,7 +2499,6 @@ h1 > span {
 .table-scroll .best-row td small,
 .cost-section > div > p,
 .section-heading .eyebrow,
-.workspace-version,
 .range-endpoints,
 .demo-tag,
 .intro-version,
@@ -2537,7 +2506,6 @@ h1 > span {
 .experiment-label,
 .policy-number,
 .policy-description,
-.chart-heading .eyebrow,
 .chart-readout span,
 .decision-top,
 .decision-card h2 > span,
