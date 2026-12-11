@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "about": "A what-if simulator for a small supply chain: break something and see what happens to stock, sales and cost under four responses.",
+  "live": {
+    "url": "https://samalbanese.github.io/ripple/",
+    "public": true
+  },
+  "repo": "https://github.com/samalbanese/ripple",
+  "demo": "live"
+}
